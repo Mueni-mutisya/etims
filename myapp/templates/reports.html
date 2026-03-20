@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports - Digital Dukawalla{% endblock %}
+
+{% block content %}
+<h2><i class="bi bi-bar-chart-line-fill"></i> Reports & Analytics</h2>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h6>Total Products</h6>
+            <h3 id="totalProducts">0</h3>
+            <small class="text-muted"><i class="bi bi-boxes"></i> In Inventory</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <h6>Total Sales</h6>
+            <h3 id="totalSales" style="color: #3498db;">0</h3>
+            <small class="text-muted"><i class="bi bi-cash-register"></i> Transactions</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card success">
+            <h6>Total Revenue</h6>
+            <h3 id="totalRevenue">0.00</h3>
+            <small class="text-muted"><i class="bi bi-currency-dollar"></i> KES</small>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">
+            <i class="bi bi-clock-history"></i> Recent Sales
+        </h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th><i class="bi bi-receipt"></i> Invoice</th>
+                        <th><i class="bi bi-calendar-event"></i> Created At</th>
+                        <th><i class="bi bi-currency-dollar"></i> Total</th>
+                        <th><i class="bi bi-percent"></i> Tax</th>
+                        <th><i class="bi bi-cloud-check"></i> eTIMS Status</th>
+                    </tr>
+                </thead>
+                <tbody id="salesTableBody">
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+function getCSRFToken() {
+    const name = 'csrftoken=';
+    const decoded = decodeURIComponent(document.cookie);
+    const cookies = decoded.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+        let c = cookies[i].trim();
+        if (c.startsWith(name)) {
+            return c.substring(name.length);
+        }
+    }
+    return '';
+}
+
+function loadReports() {
+    Promise.all([
+        fetch('/api/products/').then(res => res.json()),
+        fetch('/api/sales/').then(res => res.json())
+    ])
+    .then(([products, sales]) => {
+        document.getElementById('totalProducts').textContent = products.length;
+        document.getElementById('totalSales').textContent = sales.length;
+        const revenue = sales.reduce((sum, s) => sum + parseFloat(s.total_amount), 0);
+        document.getElementById('totalRevenue').textContent = revenue.toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        const salesTableBody = document.getElementById('salesTableBody');
+        salesTableBody.innerHTML = '';
+        
+        if (sales.length === 0) {
+            salesTableBody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">No sales data available</td></tr>';
+        } else {
+            sales.forEach(sale => {
+                const tr = document.createElement('tr');
+                const statusBadge = sale.sync_status === 'SUCCESS' 
+                    ? '<span class="badge badge-success">✓ SUCCESS</span>' 
+                    : '<span class="badge badge-danger">✗ ' + sale.sync_status + '</span>';
+                tr.innerHTML = `
+                    <td><strong>${sale.invoice_number}</strong></td>
+                    <td>${new Date(sale.created_at).toLocaleString('en-KE')}</td>
+                    <td>KES ${parseFloat(sale.total_amount).toFixed(2)}</td>
+                    <td>KES ${parseFloat(sale.tax_amount).toFixed(2)}</td>
+                    <td>${statusBadge}</td>
+                `;
+                salesTableBody.appendChild(tr);
+            });
+        }
+    })
+    .catch(error => {
+        console.error('Reports load error:', error);
+        document.getElementById('salesTableBody').innerHTML = '<tr><td colspan="5" class="text-center text-danger">Unable to load report data</td></tr>';
+    });
+}
+
+loadReports();
+</script>
+{% endblock %}

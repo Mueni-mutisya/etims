@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Digital Dukawalla{% endblock %}
+
+{% block content %}
+<h2><i class="bi bi-house-door-fill"></i> Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="stat-card">
+            <h6><i class="bi bi-currency-dollar"></i> Total Sales</h6>
+            <h3 style="color: var(--info-color);">Loading...</h3>
+            <small class="text-muted">This Month</small>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="stat-card warning">
+            <h6><i class="bi bi-exclamation-circle"></i> Low Stock Items</h6>
+            <h3 style="color: var(--warning-color);">-</h3>
+            <small class="text-muted">Alert</small>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="stat-card success">
+            <h6><i class="bi bi-check-circle"></i> eTIMS Sync Rate</h6>
+            <h3 style="color: var(--success-color);">-</h3>
+            <small class="text-muted">Success</small>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="stat-card">
+            <h6><i class="bi bi-file-earmark"></i> Pending Invoices</h6>
+            <h3 style="color: var(--accent-color);">-</h3>
+            <small class="text-muted">Awaiting Sync</small>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-activity"></i> System Status
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-6">
+                        <div style="padding: 1.5rem;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">
+                                <i class="bi bi-check-circle-fill" style="color: var(--success-color);"></i>
+                            </div>
+                            <h6>System Health</h6>
+                            <p style="color: var(--success-color); font-weight: 600;">All Systems Operational</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div style="padding: 1.5rem;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">
+                                <i class="bi bi-check-circle-fill" style="color: var(--success-color);"></i>
+                            </div>
+                            <h6>Database Connection</h6>
+                            <p style="color: var(--success-color); font-weight: 600;">Connected & Running</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-arrow-down-circle"></i> Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'pos' %}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-cash-register"></i> Go to POS
+                    </a>
+                    <a href="{% url 'inventory' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-boxes"></i> Manage Inventory
+                    </a>
+                    <a href="{% url 'reports' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-bar-chart-line-fill"></i> View Reports
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-info-circle"></i> System Information
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--light-bg);">
+                        <strong>Application:</strong> Digital Dukawalla POS
+                    </li>
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--light-bg);">
+                        <strong>Version:</strong> 1.0.0
+                    </li>
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--light-bg);">
+                        <strong>Environment:</strong> Production
+                    </li>
+                    <li style="padding: 0.5rem 0;">
+                        <strong>Last Updated:</strong> March 20, 2026
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
